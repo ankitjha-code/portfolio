@@ -1,0 +1,117 @@
+\documentclass[letterpaper,11pt]{article}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\titleformat{\section}{\vspace{-4pt}\scshape\raggedright\large}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+\pdfgentounicode=1
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeSubheading}[4]{\vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}}
+\newcommand{\resumeProjectHeading}[2]{\item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\begin{document}
+\begin{center}
+    \textbf{\Huge \scshape Ankit Kumar Jha} \\ \vspace{1pt}
+    \small New Delhi, India $|$ +91 99715 59828 $|$ \href{mailto:ankitjha12589@gmail.com}{\underline{ankitjha12589@gmail.com}} \\
+    \href{https://www.linkedin.com/in/ankit-kumar-jha-1601b4255/}{\underline{linkedin.com/in/ankit-kumar-jha-1601b4255}} $|$
+    \href{https://github.com/ankitjha-code}{\underline{github.com/ankitjha-code}} $|$
+    \href{https://ankitjha-code.github.io/portfolio/}{\underline{ankitjha-code.github.io/portfolio}}
+\end{center}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {DentalKart}{Jul 2026 -- Present}
+      {Software Engineer}{New Delhi}
+      \resumeItemListStart
+        \resumeItem{Delivered 74 tickets through \textbf{157 merged pull requests} across 15 backend services (NestJS, Django, FastAPI), the admin panel and the Next.js storefront, adding 1,600+ automated tests.}
+        \resumeItem{Implemented keyset pagination for the rewards admin APIs with no \texttt{COUNT(*)} query: page 50,000 of a 10M-row benchmark fell from \textbf{about 2\,s to 20\,ms}; also removed N+1 queries.}
+        \resumeItem{Fixed reward-coin settlement on delivery, return and cancellation by driving it from order events sent through a \textbf{transactional outbox with retry}.}
+        \resumeItem{Refactored the rewards ledger in 13 phases behind golden-master tests, using row-level locks and idempotent spend/earn to close lost-update races and double refunds; added \textbf{250+ tests}.}
+        \resumeItem{Built PII masking for DPDP Act (India's data-privacy law) compliance across \textbf{11 services}, with a permission-gated, logged ``Show'' action, and hardened signup and login checks.}
+        \resumeItem{Built role-based access control for an internal FastAPI pricing tool: 13 modules $\times$ View/Edit, per-user overrides, audit log and 60-second revocation across \textbf{158 endpoints}, verified by a role-by-endpoint test matrix.}
+        \resumeItem{Improved Pearl, the AI support chatbot (NestJS): stopped a \textbf{10-second} background poll on every logged-in page, removed a silent 5,000-row export cap, and auto-closed logistics cases from live courier scans.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {MobiKwik}{Dec 2025 -- Jun 2026}
+      {Software Developer Intern}{Gurugram, Haryana}
+      \resumeItemListStart
+        \resumeItem{Built the ZaakPay Partner Dashboard from scratch for bulk partner onboarding, management and monitoring.}
+        \resumeItem{Built the Cashback Dashboard from scratch to manage offers, campaigns, rewards and cashback programs.}
+        \resumeItem{Migrated the Investor Relations website from static pages to JSON-driven dynamic content.}
+        \resumeItem{Implemented live location tracking and attendance management in the Merchant Panel, and developed the Lending web journey, including the frontend and API integrations.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: TypeScript, JavaScript, Python, SQL} \\
+     \textbf{Backend}{: Node.js, NestJS, Express.js, Django, Django REST Framework, FastAPI, REST APIs} \\
+     \textbf{Frontend}{: React, Next.js, Tailwind CSS} \\
+     \textbf{Databases}{: PostgreSQL, MySQL, Redis, Amazon Redshift, Prisma} \\
+     \textbf{Cloud \& DevOps}{: Docker, AWS (Lambda, SAM), Azure, KrakenD API Gateway, GitHub Actions, GitLab} \\
+     \textbf{Testing}{: Jest, pytest, Vitest, Playwright, SonarQube} \\
+     \textbf{Concepts}{: Microservices, Event-Driven Design, RBAC, Concurrency Control, DSA, OOP, DBMS} \\
+     \textbf{AI Tools}{: Claude Code, Cursor, MCP, LLM APIs}
+    }}
+ \end{itemize}
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Cloud IDE} $|$ \emph{React, Node.js, Express, PostgreSQL, Prisma, Redis, Docker, Yjs, Caddy, Azure} $|$ \href{https://github.com/ankitjha-code/replit}{\underline{GitHub}} $|$ \href{https://ankitcloud.me}{\underline{Live}}}{}
+          \resumeItemListStart
+            \resumeItem{Built a browser IDE with a Monaco editor, real-time collaboration (Yjs over WebSockets) and an xterm.js terminal.}
+            \resumeItem{Isolated each project in a Docker container with CPU/memory/process limits, live previews and one-click deploys.}
+            \resumeItem{Added encrypted secrets, a PostgreSQL database per project, snapshots with restore, and role-based sharing.}
+            \resumeItem{Deployed on an Azure VM with Docker Compose and Caddy (automatic HTTPS), with Prometheus/Grafana alerts, GitHub Actions CI and 270 test files (Vitest, Playwright).}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Netaji Subhas University of Technology (NSUT)}{New Delhi}
+      {B.Tech in Information Technology, CGPA 8.28/10}{Nov 2022 -- Jul 2026}
+  \resumeSubHeadingListEnd
+
+\end{document}

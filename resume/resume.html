@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ankit Kumar Jha - Resume</title>
+<style>
+  @page { size: A4; margin: 0.38in 0.5in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 10.1pt/1.27 Charter, "Bitstream Charter", Georgia, serif; color: #000; }
+  a { color: #000; text-decoration: none; }
+  header { text-align: center; margin-bottom: 4pt; }
+  h1 { font-size: 22pt; font-variant: small-caps; letter-spacing: .5pt; margin: 0 0 2pt; font-weight: 700; }
+  .contact { font-size: 9.4pt; line-height: 1.35; }
+  .contact a { text-decoration: underline; }
+  h2 { font-size: 11.2pt; font-variant: small-caps; font-weight: 400; letter-spacing: .3pt; border-bottom: .7pt solid #000; margin: 7pt 0 3pt; padding-bottom: 1pt; }
+  .row { display: flex; justify-content: space-between; gap: 8pt; }
+  .entry { margin: 0 0 3pt 6pt; }
+  .entry + .entry { margin-top: 4pt; }
+  .sub { font-style: italic; font-size: 9.6pt; }
+  ul { margin: 1.5pt 0 0; padding-left: 15pt; }
+  li { margin: 0 0 1.4pt; font-size: 9.6pt; }
+  .stack { font-style: italic; font-weight: 400; }
+  .skills { margin-left: 6pt; font-size: 9.6pt; }
+  .skills p { margin: 0 0 1.2pt; }
+  .summary { margin: 0 0 0 6pt; font-size: 9.6pt; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ankit Kumar Jha</h1>
+  <div class="contact">
+    New Delhi, India | +91 99715 59828 | <a href="mailto:ankitjha12589@gmail.com">ankitjha12589@gmail.com</a><br>
+    <a href="https://www.linkedin.com/in/ankit-kumar-jha-1601b4255/">linkedin.com/in/ankit-kumar-jha-1601b4255</a> |
+    <a href="https://github.com/ankitjha-code">github.com/ankitjha-code</a> |
+    <a href="https://ankitjha-code.github.io/portfolio/">ankitjha-code.github.io/portfolio</a>
+  </div>
+</header>
+
+<h2>Experience</h2>
+<div class="entry">
+  <div class="row"><strong>Dentalkart</strong><span>Jul 2026 – Present</span></div>
+  <div class="row sub"><span>Software Engineer</span><span>New Delhi</span></div>
+  <ul>
+    <li>Delivered 74 tickets through <strong>157 merged pull requests</strong> across 15 backend services (NestJS, Django, FastAPI), the admin panel and the Next.js storefront, adding 1,600+ automated tests.</li>
+    <li>Implemented keyset pagination for the rewards admin APIs with no COUNT(*) query: page 50,000 of a 10M-row benchmark fell from <strong>about 2 s to 20 ms</strong>; also removed N+1 queries.</li>
+    <li>Fixed reward-coin settlement on delivery, return and cancellation by driving it from order events sent through a <strong>transactional outbox with retry</strong>.</li>
+    <li>Refactored the rewards ledger in 13 phases behind golden-master tests, using row-level locks and idempotent spend/earn to close lost-update races and double refunds; added <strong>250+ tests</strong>.</li>
+    <li>Built PII masking for DPDP Act (India’s data-privacy law) compliance across <strong>11 services</strong>, with a permission-gated, logged “Show” action, and hardened signup and login checks.</li>
+    <li>Built role-based access control for an internal FastAPI pricing tool: 13 modules × View/Edit, per-user overrides, audit log and 60-second revocation across <strong>158 endpoints</strong>, verified by a role-by-endpoint test matrix.</li>
+    <li>Improved Pearl, the AI support chatbot (NestJS): stopped a <strong>10-second</strong> background poll on every logged-in page, removed a silent 5,000-row export cap, and auto-closed logistics cases from live courier scans.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><strong>MobiKwik</strong><span>Dec 2025 – Jun 2026</span></div>
+  <div class="row sub"><span>Software Developer Intern</span><span>Gurugram, Haryana</span></div>
+  <ul>
+    <li>Built the ZaakPay Partner Dashboard from scratch for bulk partner onboarding, management and monitoring.</li>
+    <li>Built the Cashback Dashboard from scratch to manage offers, campaigns, rewards and cashback programs.</li>
+    <li>Migrated the Investor Relations website from static pages to JSON-driven dynamic content.</li>
+    <li>Implemented live location tracking and attendance management in the Merchant Panel, and developed the Lending web journey, including the frontend and API integrations.</li>
+  </ul>
+</div>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <p><strong>Languages:</strong> TypeScript, JavaScript, Python, SQL</p>
+  <p><strong>Backend:</strong> Node.js, NestJS, Express.js, Django, Django REST Framework, FastAPI, REST APIs</p>
+  <p><strong>Frontend:</strong> React, Next.js, Tailwind CSS</p>
+  <p><strong>Databases:</strong> PostgreSQL, MySQL, Redis, Amazon Redshift, Prisma</p>
+  <p><strong>Cloud &amp; DevOps:</strong> Docker, AWS (Lambda, SAM), Azure, KrakenD API Gateway, GitHub Actions, GitLab</p>
+  <p><strong>Testing:</strong> Jest, pytest, Vitest, Playwright, SonarQube</p>
+  <p><strong>Concepts:</strong> Microservices, Event-Driven Design, RBAC, Concurrency Control, DSA, OOP, DBMS</p>
+  <p><strong>AI Tools:</strong> Claude Code, Cursor, MCP, LLM APIs</p>
+</div>
+
+<h2>Projects</h2>
+<div class="entry">
+  <div class="row"><span><strong>Cloud IDE</strong> | <span class="stack">React, Node.js, Express, PostgreSQL, Prisma, Redis, Docker, Yjs, Caddy, Azure</span></span><span><a href="https://github.com/ankitjha-code/replit">GitHub</a> | <a href="https://ankitcloud.me">Live</a></span></div>
+  <ul>
+    <li>Built a browser IDE with a Monaco editor, real-time collaboration (Yjs over WebSockets) and an xterm.js terminal.</li>
+    <li>Isolated each project in a Docker container with CPU/memory/process limits, live previews and one-click deploys.</li>
+    <li>Added encrypted secrets, a PostgreSQL database per project, snapshots with restore, and role-based sharing.</li>
+    <li>Deployed on an Azure VM with Docker Compose and Caddy (automatic HTTPS), with Prometheus/Grafana alerts, GitHub Actions CI and 270 test files (Vitest, Playwright).</li>
+  </ul>
+</div>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><strong>Netaji Subhas University of Technology (NSUT)</strong><span>New Delhi</span></div>
+  <div class="row sub"><span>B.Tech in Information Technology, CGPA 8.28/10</span><span>Nov 2022 – Jul 2026</span></div>
+</div>
+</body>
+</html>
