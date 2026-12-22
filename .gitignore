@@ -29,5 +29,5 @@ test-results
 playwright-report
 snaps
 
-# Internal build/review log: stays local (it mentions private repos)
+# Local build notes
 docs/REPORT.md

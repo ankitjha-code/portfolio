@@ -24,7 +24,7 @@ export const heroStack = ['TypeScript', 'NestJS', 'Django', 'FastAPI', 'React', 
 // value is animated from 0; display adds the suffix and thousands separator.
 export const ledger = [
   { value: 157, suffix: '', label: 'pull requests merged', note: 'Dentalkart · Jul–Dec 2026' },
-  { value: 64, suffix: '', label: 'features and fixes shipped to production', note: '13 of them checkout and address bugs' },
+  { value: 64, suffix: '', label: 'features and fixes shipped to production', note: '13 of them checkout and address fixes' },
   { value: 1600, suffix: '+', label: 'automated tests written', note: 'Jest · pytest · Django tests' },
   { value: 12, suffix: '', label: 'months of industry experience', note: 'MobiKwik internship + Dentalkart' },
 ]
@@ -35,7 +35,7 @@ export const about = {
     { em: 'the part that has to keep working' },
     ' after it ships. Across two companies I’ve built dashboards from scratch, fixed how a rewards ledger settles coins, made slow admin pages fast, secured admin APIs and hidden customer data from people who don’t need it.',
   ],
-  body: 'I graduated in Information Technology from NSUT in 2026. Today I work across 15 backend services, an admin panel and a customer website. I use AI tools like Claude Code, Cursor and MCP-based agents every day, and I review and own every line they help me write.',
+  body: 'I graduated in Information Technology from NSUT in 2026. Today I work across 15 backend services, an admin panel and a customer website. I use AI coding tools such as Claude Code, Cursor and MCP, and I review and own every line they help me write.',
   principles: [
     { title: 'Root cause, not symptoms', text: 'I trace a bug through every service it touches before I change code. The “pending coins” bug lived two services away from where customers saw it.' },
     { title: 'Evidence in every change', text: 'Every pull request lists its tests, what could break and how to roll it back. I check that tests catch real bugs by breaking the code on purpose.' },
@@ -66,7 +66,7 @@ export const experience = [
           'Traced the root cause to delivery and return events lost between services, and moved them to a transactional outbox with backoff retry and a dead-letter queue. Coins now settle on their own after delivery, return or cancellation, and double refunds are blocked.',
           'Refactored the coins ledger in 13 small phases behind golden-master tests: row-level locks and idempotent spend/earn close lost-update races and double credits. Added 250+ tests.',
           'Replaced OFFSET pagination with keyset (cursor) pagination and no COUNT(*) query, and removed N+1 queries from the admin APIs.',
-          'An order-events pipeline for personalisation: ship, deliver and cancel events flow through AWS EventBridge into an SQS queue and a Lambda, with about 12 hours of retries and a dead-letter queue, so no event is silently lost.',
+          'An order-events pipeline for personalisation: ship, deliver and cancel events flow through AWS EventBridge into an SQS queue and a Lambda, with retries and a dead-letter queue, so no event is silently lost.',
           'Referral actions, a configurable profile-completion reward, membership revocation on cancellation, and admin views for transactions and memberships.',
         ],
         result:
@@ -94,16 +94,16 @@ export const experience = [
         inShort: 'Made the website’s AI chatbot remember customers across devices, hand them to human agents with full context, handle cash-on-delivery refunds safely, and close delivery complaints by itself.',
         stack: ['NestJS', 'TypeScript', 'LLM APIs', 'PostgreSQL', 'Redshift', 'Jest'],
         problem:
-          'The website chatbot answers order, delivery and return questions and hands off to live agents. Chats were lost between devices, agents started every handoff blind, and logistics escalations piled up by hand.',
+          'The website chatbot answers order, delivery and return questions and hands off to live agents. It needed to follow customers across devices, give agents context at handoff, and close logistics cases on its own.',
         built: [
           'Cross-device sessions: chat state and history moved to the server, so a conversation follows the customer from phone to laptop.',
           'Returning-customer threading for live-agent handoff, so agents see the full history instead of a blank chat.',
           'In-chat COD refunds that ask for a verified bank account or UPI ID. Only masked details are shown.',
-          'A background worker re-reads courier scans in batches of 50 (5 in parallel) and auto-closes resolved logistics cases; new cases are emailed to the courier desk.',
-          'A ticket-to-order dashboard that reads order counts live from the Amazon Redshift warehouse, and a chat export that no longer stops silently at 5,000 rows.',
+          'A background worker re-reads courier scans and auto-closes resolved logistics cases; new cases are emailed to the courier desk.',
+          'A ticket-to-order dashboard that reads order counts live from the Amazon Redshift warehouse, and a chat export that covers any date range in full.',
         ],
         result:
-          'Found that the hidden chat widget polled every 10 s on every page. It now makes 0 requests until a chat exists (it was 3 every 35 s).',
+          'Cut idle chat-widget requests to 0 until a customer starts a chat.',
       },
       {
         id: 'dk-access',
@@ -112,8 +112,8 @@ export const experience = [
         stack: ['FastAPI', 'pytest', 'KrakenD', 'React', 'RBAC', 'Audit log'],
         problem: 'Internal admin tools needed per-module permissions and consistent authentication at the API gateway.',
         built: [
-          'A user-access module for an internal FastAPI pricing tool: 13 modules × None/View/Edit/Deny, 72 API permission codes, per-user overrides and an audit log, guarding 158 endpoints and checked by a role-by-endpoint test matrix.',
-          'Module-level View/Edit grants for the support-assistant admin, checked live against the central admin panel (30 s cache). Access is denied whenever the check can’t be made.',
+          'A user-access module for an internal FastAPI tool: 13 modules × None/View/Edit/Deny, 72 API permission codes, per-user overrides and an audit log, guarding 158 endpoints and checked by a role-by-endpoint test matrix.',
+          'Module-level View/Edit grants for the support-assistant admin, checked live against the central admin panel. Access is denied whenever the check can’t be made.',
           'Scoped permissions on the KrakenD API gateway, rolled out across development, staging and production.',
         ],
         result: 'Least-privilege access to internal tools: every module needs an explicit grant, and access changes are audited.',
@@ -123,13 +123,13 @@ export const experience = [
         title: 'E-commerce website & checkout',
         inShort: 'Made checkout smoother on every device, and gave the business one reliable answer to “can we deliver to this pincode?”',
         stack: ['Next.js', 'React', 'React Query', 'Tailwind', 'Django'],
-        problem: 'Checkout had address and billing bugs across devices, and pincode serviceability data lived in several places and disagreed.',
+        problem: 'Checkout needed a clearer address and billing flow on every device, and one source of truth for pincode serviceability.',
         built: [
           'Rebuilt the address and checkout flow: billing per address, a GST tax breakup, clear unserviceable states, and iOS Safari fixes.',
           'Built the switch that moves a cart to InstaDent (faster local delivery), and the Refer & Earn page with its leaderboard.',
           'Made one service the single source of truth for pincodes and serviceability, routed through the API gateway.',
         ],
-        result: 'Resolved 13 cart, checkout and address bugs, and gave the business one consistent answer to “can we deliver here?”',
+        result: 'Shipped 13 cart, checkout and address fixes, and gave the business one consistent answer to “can we deliver here?”',
       },
     ],
   },
